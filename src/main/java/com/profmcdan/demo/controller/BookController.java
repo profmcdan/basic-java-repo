@@ -40,6 +40,7 @@ public class BookController{
     }
 
     @PutMapping("/{id}")
+    @CacheEvict(value = "books", allEntries = true)
     public ResponseEntity<Book> updateBook(@PathVariable Long id, @RequestBody Book book){
         return bookRepository.findById(id)
                 .map(existingBook -> {
@@ -51,6 +52,7 @@ public class BookController{
     }
 
     @DeleteMapping("/{id}")
+    @CacheEvict(value = "books", key = "#id")
     public ResponseEntity<?> deleteBook(@PathVariable Long id){
         if(bookRepository.findById(id).isPresent()){
             bookRepository.deleteById(id);
