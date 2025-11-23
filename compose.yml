@@ -1,0 +1,23 @@
+name: "bookstore-api"
+
+services:
+  db:
+    image: postgres:17-alpine
+    platform: linux/amd64
+    environment:
+      POSTGRES_USER: books
+      POSTGRES_PASSWORD: books
+      POSTGRES_DB: books
+    ports:
+      - "25432:5432"
+    healthcheck:
+      test: [ "CMD", "pg_isready" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+volumes:
+  db-data:
+
